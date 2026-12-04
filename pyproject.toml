@@ -4,23 +4,30 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "google-colab-selenium"
-version = "1.0.18"
+version = "1.1.0"
 description = "Easily use Selenium in Google Colab Notebooks!"
 readme = { file = "README.md", content-type = "text/markdown" }
-requires-python = ">=3.7"
+requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "Jacob Padilla" }]
 keywords = ["selenium", "google-colab", "webdriver", "automation", "chromedriver"]
 dependencies = [
-    "notebook>=6.5.7",
-    "selenium",
+    # Only IPython.display is used; Colab ships IPython, so don't pull in a Jupyter server.
+    "ipython>=7.31.1",
+    "selenium>=4.54.0",
+    # Transitive via selenium: floor for security fixes
+    "urllib3>=2.8.0",
 ]
 
 [project.urls]
 Homepage = "https://github.com/jpjacobpadilla/Google-Colab-Selenium"
 
 [project.optional-dependencies]
-undetected = ["undetected-chromedriver"]
+undetected = [
+    "undetected-chromedriver>=3.5.5",
+    # undetected-chromedriver imports distutils, which Python 3.12 removed; setuptools provides it
+    "setuptools>=84.1.0; python_version >= '3.12'",
+]
 
 [tool.setuptools]
 packages = ["google_colab_selenium"]
